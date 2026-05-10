@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renda Extra com iFood — Guia Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e63946;
+    --red-dark: #c1121f;
+    --red-light: #ff6b6b;
+    --yellow: #ffd166;
+    --dark: #1a1a2e;
+    --dark2: #16213e;
+    --gray: #f8f9fa;
+    --text: #2d2d2d;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 50%, #0f0f23 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(230,57,70,0.15) 0%, transparent 60%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .hero-badge {
+    background: var(--red);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(52px, 10vw, 100px);
+    color: var(--white);
+    text-align: center;
+    line-height: 0.95;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero h1 span {
+    color: var(--red);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 3vw, 22px);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    max-width: 640px;
+    margin: 24px auto 0;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .hero-price-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px 50px;
+    text-align: center;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .hero-price-box .de {
+    color: rgba(255,255,255,0.4);
+    font-size: 16px;
+    text-decoration: line-through;
+  }
+
+  .hero-price-box .por {
+    color: var(--yellow);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 4px 0;
+  }
+
+  .hero-price-box .preco {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 72px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .hero-price-box .preco span {
+    font-size: 28px;
+    vertical-align: top;
+    margin-top: 12px;
+    display: inline-block;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    text-decoration: none;
+    padding: 20px 50px;
+    border-radius: 50px;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 30px rgba(230,57,70,0.4);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-cta::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-cta:hover::after { left: 100%; }
+  .btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(230,57,70,0.5);
+  }
+
+  .hero-garantia {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    margin-top: 15px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NUMEROS */
+  .numeros {
+    background: var(--red);
+    padding: 50px 20px;
+  }
+
+  .numeros-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    text-align: center;
+  }
+
+  .numero-item .num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 56px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .numero-item .desc {
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* PROBLEMA */
+  .problema {
+    padding: 80px 20px;
+    background: var(--gray);
+  }
+
+  .container { max-width: 860px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 16px;
+  }
+
+  .dor-list {
+    list-style: none;
+    margin-top: 30px;
+  }
+
+  .dor-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 16px;
+    color: #444;
+    padding: 14px 0;
+    border-bottom: 1px solid #e0e0e0;
+    line-height: 1.5;
+  }
+
+  .dor-list li .icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* O QUE VAI APRENDER */
+  .aprender {
+    padding: 80px 20px;
+    background: var(--dark);
+  }
+
+  .aprender .section-title { color: var(--white); }
+  .aprender .section-tag { color: var(--yellow); }
+
+  .capitulos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .cap-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s ease;
+  }
+
+  .cap-card:hover {
+    background: rgba(230,57,70,0.1);
+    border-color: rgba(230,57,70,0.3);
+    transform: translateY(-4px);
+  }
+
+  .cap-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .cap-titulo {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .cap-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* PARA QUEM */
+  .para-quem {
+    padding: 80px 20px;
+    background: var(--white);
+  }
+
+  .pq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .pq-card {
+    border: 2px solid #f0f0f0;
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: all 0.3s ease;
+  }
+
+  .pq-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 8px 30px rgba(230,57,70,0.1);
+  }
+
+  .pq-emoji { font-size: 36px; margin-bottom: 14px; }
+  .pq-titulo { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+  .pq-desc { font-size: 14px; color: #666; line-height: 1.6; }
+
+  /* GANHOS */
+  .ganhos {
+    padding: 80px 20px;
+    background: var(--gray);
+  }
+
+  .ganhos-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+  }
+
+  .ganhos-table th {
+    background: var(--red);
+    color: white;
+    padding: 16px 14px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .ganhos-table td {
+    padding: 14px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+    background: white;
+  }
+
+  .ganhos-table tr:last-child td { border-bottom: none; }
+  .ganhos-table td:last-child { font-weight: 800; color: var(--red); }
+
+  /* DEPOIMENTOS */
+  .depoimentos {
+    padding: 80px 20px;
+    background: var(--white);
+  }
+
+  .dep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .dep-card {
+    background: var(--gray);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+  }
+
+  .dep-stars { color: var(--yellow); font-size: 20px; margin-bottom: 14px; }
+  .dep-texto { font-size: 15px; line-height: 1.7; color: #444; font-style: italic; margin-bottom: 20px; }
+  .dep-autor { font-weight: 800; font-size: 14px; color: var(--dark); }
+  .dep-cargo { font-size: 13px; color: #999; }
+
+  /* GARANTIA */
+  .garantia {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, var(--dark), var(--dark2));
+    text-align: center;
+  }
+
+  .garantia-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,209,102,0.3);
+    border-radius: 24px;
+    padding: 50px 40px;
+  }
+
+  .garantia-icon { font-size: 64px; margin-bottom: 20px; }
+  .garantia h2 { font-family: 'Bebas Neue', cursive; font-size: 42px; color: var(--yellow); margin-bottom: 16px; }
+  .garantia p { color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1.7; }
+
+  /* PRECO FINAL */
+  .preco-final {
+    padding: 80px 20px;
+    background: var(--white);
+    text-align: center;
+  }
+
+  .preco-box {
+    max-width: 520px;
+    margin: 0 auto;
+    border: 3px solid var(--red);
+    border-radius: 24px;
+    padding: 50px 40px;
+    box-shadow: 0 20px 60px rgba(230,57,70,0.15);
+  }
+
+  .preco-box .de { color: #999; font-size: 18px; text-decoration: line-through; }
+  .preco-box .preco-grande {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 90px;
+    color: var(--red);
+    line-height: 1;
+    margin: 10px 0;
+  }
+  .preco-box .preco-grande span { font-size: 36px; vertical-align: top; margin-top: 18px; display: inline-block; }
+
+  .preco-box .parcelas { color: #666; font-size: 15px; margin-bottom: 24px; }
+
+  .incluso {
+    text-align: left;
+    margin: 24px 0;
+    list-style: none;
+  }
+  .incluso li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .incluso li span { color: #28a745; font-size: 18px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STICKY CTA mobile */
+  .sticky-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--red);
+    padding: 16px 20px;
+    text-align: center;
+    z-index: 999;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    display: none;
+  }
+
+  .sticky-cta a {
+    color: white;
+    font-weight: 900;
+    font-size: 16px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .sticky-cta { display: block; }
+    body { padding-bottom: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🔥 Guia Completo 2026</div>
+  <h1>Renda Extra<span>com iFood</span></h1>
+  <p class="hero-sub">O guia completo para entregadores que querem ganhar mais — com estratégias reais, simulações de ganhos e um plano de ação prático.</p>
+  <div class="hero-price-box">
+    <div class="de">De R$ 97,00</div>
+    <div class="por">por apenas</div>
+    <div class="preco"><span>R$</span> 47</div>
+    <a href="https://pay.kiwify.com.br/lgdyvEp" class="btn-cta">Quero o Ebook Agora →</a>
+    <p class="hero-garantia">🔒 Pagamento 100% seguro · Entrega imediata</p>
+  </div>
+</section>
+
+<!-- NUMEROS -->
+<section class="numeros">
+  <div class="numeros-grid">
+    <div class="numero-item"><div class="num">10</div><div class="desc">Capítulos completos</div></div>
+    <div class="numero-item"><div class="num">R$6K</div><div class="desc">Potencial de ganho mensal</div></div>
+    <div class="numero-item"><div class="num">100%</div><div class="desc">Estratégias testadas</div></div>
+    <div class="numero-item"><div class="num">0</div><div class="desc">Custo para começar a ler</div></div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problema">
+  <div class="container">
+    <div class="section-tag">Você se identifica?</div>
+    <h2 class="section-title">A realidade de quem entrega sem estratégia</h2>
+    <p class="section-body">Milhares de entregadores trabalham horas e horas por dia e ainda assim sentem que o dinheiro não fecha. Não é falta de esforço — é falta de estratégia.</p>
+    <ul class="dor-list">
+      <li><span class="icon">😤</span> Fica parado esperando pedido enquanto outros entregadores recebem sem parar</li>
+      <li><span class="icon">💸</span> No fim do mês, quando tira os gastos, sobra muito menos do que esperava</li>
+      <li><span class="icon">😕</span> Não sabe quais horários e regiões geram mais pedidos na sua cidade</li>
+      <li><span class="icon">📉</span> Sua nota caiu e você não sabe como recuperar</li>
+      <li><span class="icon">😰</span> Trabalha sem INSS e sem nenhuma proteção social</li>
+      <li><span class="icon">🤷</span> Nunca conseguiu aproveitar os bônus e incentivos do iFood</li>
+    </ul>
+  </div>
+</section>
+
+<!-- O QUE VAI APRENDER -->
+<section class="aprender">
+  <div class="container">
+    <div class="section-tag">O que está dentro</div>
+    <h2 class="section-title">10 capítulos que vão mudar como você entrega</h2>
+    <div class="capitulos-grid">
+      <div class="cap-card"><div class="cap-num">01</div><div class="cap-titulo">Entendendo o iFood</div><div class="cap-desc">Como a plataforma funciona por dentro e como isso afeta seus ganhos</div></div>
+      <div class="cap-card"><div class="cap-num">02</div><div class="cap-titulo">Cadastro e Primeiros Passos</div><div class="cap-desc">Passo a passo completo para se cadastrar certo e evitar erros comuns</div></div>
+      <div class="cap-card"><div class="cap-num">03</div><div class="cap-titulo">Quanto dá para Ganhar</div><div class="cap-desc">Simulações reais de ganhos para diferentes perfis de entregador</div></div>
+      <div class="cap-card"><div class="cap-num">04</div><div class="cap-titulo">Estratégias para Ganhar Mais</div><div class="cap-desc">Mapa de calor, zonas quentes, horários de pico e como aproveitar bônus</div></div>
+      <div class="cap-card"><div class="cap-num">05</div><div class="cap-titulo">Gestão Financeira</div><div class="cap-desc">Como calcular o lucro real, declarar imposto e investir o que sobra</div></div>
+      <div class="cap-card"><div class="cap-num">06</div><div class="cap-titulo">Equipamentos e Manutenção</div><div class="cap-desc">O que comprar, quanto gastar e como manter tudo funcionando</div></div>
+      <div class="cap-card"><div class="cap-num">07</div><div class="cap-titulo">Saúde e Bem-Estar</div><div class="cap-desc">Alimentação, pausas, saúde mental e ergonomia para durar na profissão</div></div>
+      <div class="cap-card"><div class="cap-num">08</div><div class="cap-titulo">Avaliação e Reputação</div><div class="cap-desc">Como manter nota alta e lidar com clientes difíceis</div></div>
+      <div class="cap-card"><div class="cap-num">09</div><div class="cap-titulo">Crescendo na Plataforma</div><div class="cap-desc">Do básico ao avançado — como se tornar um entregador de alto nível</div></div>
+      <div class="cap-card"><div class="cap-num">10</div><div class="cap-titulo">Plano de Ação Prático</div><div class="cap-desc">Metas de 1, 3 e 6 meses + checklist completo do entregador de sucesso</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="para-quem">
+  <div class="container">
+    <div class="section-tag">Para quem é</div>
+    <h2 class="section-title">Este ebook é para você se...</h2>
+    <div class="pq-grid">
+      <div class="pq-card"><div class="pq-emoji">🏍️</div><div class="pq-titulo">Quer começar a entregar</div><div class="pq-desc">Nunca entregou e quer começar com o pé direito, sem cometer os erros que todo iniciante comete</div></div>
+      <div class="pq-card"><div class="pq-emoji">💼</div><div class="pq-titulo">Quer renda extra</div><div class="pq-desc">Tem emprego mas quer usar as horas livres para ganhar mais sem abrir mão da flexibilidade</div></div>
+      <div class="pq-card"><div class="pq-emoji">📈</div><div class="pq-titulo">Já entrega mas quer mais</div><div class="pq-desc">Já usa o iFood mas sente que poderia ganhar mais e não sabe como otimizar seu trabalho</div></div>
+      <div class="pq-card"><div class="pq-emoji">🎯</div><div class="pq-titulo">Quer fazer disso profissão</div><div class="pq-desc">Pensa em tornar as entregas sua renda principal e quer um plano sólido para fazer isso com segurança</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULACAO DE GANHOS -->
+<section class="ganhos">
+  <div class="container">
+    <div class="section-tag">Simulações reais</div>
+    <h2 class="section-title">Quanto você pode ganhar</h2>
+    <p class="section-body">Baseado em dados reais de entregadores brasileiros. Os resultados variam por cidade e dedicação.</p>
+    <table class="ganhos-table">
+      <thead>
+        <tr>
+          <th>Perfil</th>
+          <th>Horas/dia</th>
+          <th>Dias/semana</th>
+          <th>Ganho líquido/mês</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Renda extra leve</td><td>3h</td><td>5 dias</td><td>R$ 600 – R$ 900</td></tr>
+        <tr><td>Renda extra moderada</td><td>5h</td><td>5 dias</td><td>R$ 1.100 – R$ 1.700</td></tr>
+        <tr><td>Dedicação parcial</td><td>6h</td><td>6 dias</td><td>R$ 1.800 – R$ 2.700</td></tr>
+        <tr><td>Dedicação total</td><td>10h</td><td>6 dias</td><td>R$ 2.800 – R$ 4.500</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="container">
+    <div class="section-tag">Resultados reais</div>
+    <h2 class="section-title">O que entregadores dizem</h2>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-texto">"Eu entregava há 4 meses e não sabia usar o mapa de calor. Depois que aprendi a estratégia das zonas quentes, minha renda aumentou quase 40% no mesmo número de horas."</p>
+        <div class="dep-autor">Carlos M.</div>
+        <div class="dep-cargo">Entregador de moto — São Paulo</div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-texto">"O capítulo de gestão financeira me abriu os olhos. Eu achava que estava ganhando bem mas quando calculei os custos reais vi que estava ganhando quase nada. Agora sei exatamente onde vai cada centavo."</p>
+        <div class="dep-autor">Ana Paula R.</div>
+        <div class="dep-cargo">Entregadora de bicicleta — Belo Horizonte</div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-texto">"Comecei do zero seguindo o guia e em 3 meses já estava ganhando mais do que no meu emprego anterior. A dica dos horários de pico fez toda a diferença."</p>
+        <div class="dep-autor">Roberto S.</div>
+        <div class="dep-cargo">Entregador de moto — Recife</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia">
+  <div class="garantia-box">
+    <div class="garantia-icon">🛡️</div>
+    <h2>Garantia de 7 dias</h2>
+    <p>Se por qualquer motivo você não ficar satisfeito com o conteúdo, devolvo 100% do seu dinheiro em até 7 dias após a compra. Sem perguntas, sem burocracia.</p>
+  </div>
+</section>
+
+<!-- PRECO FINAL -->
+<section class="preco-final">
+  <div class="container">
+    <div class="section-tag">Oferta especial</div>
+    <h2 class="section-title" style="text-align:center">Invista no seu sucesso hoje</h2>
+    <div class="preco-box">
+      <div class="de">De R$ 97,00</div>
+      <div class="preco-grande"><span>R$</span>47</div>
+      <div class="parcelas">ou 2x de R$ 24,99 sem juros</div>
+      <ul class="incluso">
+        <li><span>✓</span> Ebook completo em PDF (acesso imediato)</li>
+        <li><span>✓</span> 10 capítulos com estratégias testadas</li>
+        <li><span>✓</span> Planilha de controle financeiro</li>
+        <li><span>✓</span> Plano de ação de 6 meses</li>
+        <li><span>✓</span> Garantia de 7 dias</li>
+      </ul>
+      <a href="https://pay.kiwify.com.br/lgdyvEp" class="btn-cta" style="width:100%;display:block;text-align:center">Comprar Agora por R$ 47 →</a>
+      <p style="color:#999;font-size:13px;margin-top:14px">🔒 Pagamento seguro · Pix, cartão ou boleto · Entrega imediata</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Renda Extra com iFood — Guia Completo 2026</p>
+  <p style="margin-top:8px">Este produto é um ebook digital. Os resultados financeiros variam conforme dedicação e região.</p>
+  <p style="margin-top:8px">Dúvidas? Entre em contato antes da compra.</p>
+</footer>
+
+<!-- STICKY CTA MOBILE -->
+<div class="sticky-cta">
+  <a href="https://pay.kiwify.com.br/lgdyvEp">🔥 Comprar por R$ 47 — Acesso Imediato</a>
+</div>
+
+</body>
+</html>
